@@ -1,0 +1,113 @@
+@model UserAccount
+@{
+}
+@section PageToolBar {
+    <button type="submit" form="formEdit" class="btn btn-primary">
+        <i class="bi bi-save"></i>
+        Lưu dữ liệu
+    </button>
+    <a href="~/User" class="btn btn-secondary ms-1">
+        <i class="bi bi-arrow-left"></i>
+        Quay lại
+    </a>
+}
+
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="card card-primary card-outline">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-person-plus me-2"></i>
+                    Bổ sung người dùng
+                </h5>
+            </div>
+
+            <div class="card-body">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.Error
+                    </div>
+                }
+                
+                @if (ViewBag.Message != null)
+                {
+                    <div class="alert alert-success">
+                        @ViewBag.Message
+                    </div>
+                }
+
+                <form id="formEdit" method="post" action="~/User/SaveData">
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Tên đăng nhập</label>
+                        <div class="col-sm-9">
+                            <input type="text" 
+                                   name="userName" 
+                                   class="form-control" 
+                                   placeholder="Nhập tên đăng nhập" 
+                                   required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Họ và tên</label>
+                        <div class="col-sm-9">
+                            <input type="text" 
+                                   name="displayName" 
+                                   class="form-control" 
+                                   placeholder="Nhập họ và tên" 
+                                   required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Email</label>
+                        <div class="col-sm-9">
+                            <input type="email" 
+                                   name="email" 
+                                   class="form-control" 
+                                   placeholder="Nhập email" 
+                                   required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Mật khẩu</label>
+                        <div class="col-sm-9">
+                            <input type="password" 
+                                   name="password" 
+                                   class="form-control" 
+                                   placeholder="Nhập mật khẩu" 
+                                   required minlength="6" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Xác nhận mật khẩu</label>
+                        <div class="col-sm-9">
+                            <input type="password" 
+                                   name="confirmPassword" 
+                                   class="form-control" 
+                                   placeholder="Nhập lại mật khẩu" 
+                                   required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-9 offset-3">
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle"></i>
+                                <strong>Lưu ý:</strong>
+                                <ul class="mb-0 mt-2">
+                                    <li>Tên đăng nhập và Email là duy nhất</li>
+                                    <li>Mật khẩu tối thiểu 6 ký tự</li>
+                                    <li>User mới sẽ được gán quyền Employee</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+﻿@{
+    Layout = null;
+    int orderId = ViewContext.RouteData.Values["id"] != null ? int.Parse(ViewContext.RouteData.Values["id"]!.ToString()!) : 0;
+}
+<div class="modal-header text-bg-warning">
+    <strong class="modal-title">Xác nhận hủy đơn hàng</strong>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<form method="post" action="/Order/CancelConfirm/@orderId" id="cancelForm">
+    <div class="modal-body">
+        <div class="alert alert-warning d-flex align-items-center">
+            <i class="bi bi-info-circle me-2"></i>
+            Bạn có thực sự muốn hủy đơn hàng này hay không?
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-warning">
+            <i class="bi bi-check"></i> Chấp nhận
+        </button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+    </div>
+</form>
+<script>
+    document.getElementById('cancelForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const form = this;
+        fetch(form.action, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.code === 1) {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('dialogModal'));
+                if (modal) modal.hide();
+                window.location.reload();
+            } else {
+                alert(data.message || 'Có lỗi xảy ra');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Có lỗi xảy ra khi hủy đơn hàng');
+        });
+    });
+</script>

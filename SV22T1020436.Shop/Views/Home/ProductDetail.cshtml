@@ -1,0 +1,237 @@
+@model SV22T1020436.Models.Catalog.Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <div class="container">
+        <a href="/">Trang chủ</a>
+        <span class="separator">›</span>
+        @if (ViewBag.Category != null)
+        {
+            <a href="/?categoryId=@ViewBag.Category.CategoryID">@ViewBag.Category.CategoryName</a>
+            <span class="separator">›</span>
+        }
+        <span class="current">@Model.ProductName</span>
+    </div>
+</div>
+
+<div class="container product-detail-container">
+    <div class="product-detail-grid">
+        <!-- Cột trái: Hình ảnh -->
+        <div class="product-images-section">
+            <div class="main-image-wrapper">
+                <img src="/images/default-product.jpg" 
+                     alt="@Model.ProductName" 
+                     class="main-product-image" 
+                     id="mainImage" />
+            </div>
+            
+            @if (ViewBag.Photos != null && ((List<SV22T1020436.Models.Catalog.ProductPhoto>)ViewBag.Photos).Count > 0)
+            {
+                <div class="thumbnail-gallery">
+                    <div class="thumbnail-item active" onclick="changeMainImage('/images/default-product.jpg', this)">
+                        <img src="/images/default-product.jpg" alt="@Model.ProductName" />
+                    </div>
+                    @foreach (var photo in (List<SV22T1020436.Models.Catalog.ProductPhoto>)ViewBag.Photos)
+                    {
+                        <div class="thumbnail-item" onclick="changeMainImage('/images/products/@photo.Photo', this)">
+                            <img src="/images/products/@photo.Photo" alt="@photo.Description" />
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- Cột phải: Thông tin sản phẩm -->
+        <div class="product-info-section">
+            <h1 class="product-title">@Model.ProductName</h1>
+            
+            <!-- Thông tin meta -->
+            <div class="product-meta-info">
+                @if (ViewBag.Category != null)
+                {
+                    <div class="meta-row">
+                        <span class="meta-label">Loại hàng:</span>
+                        <a href="/?categoryId=@ViewBag.Category.CategoryID" class="meta-link">@ViewBag.Category.CategoryName</a>
+                    </div>
+                }
+                @if (ViewBag.Supplier != null)
+                {
+                    <div class="meta-row">
+                        <span class="meta-label">Nhà cung cấp:</span>
+                        <span class="meta-value">@ViewBag.Supplier.SupplierName</span>
+                    </div>
+                }
+            </div>
+
+            <!-- Giá và trạng thái -->
+            <div class="price-box">
+                <div class="price-main">@Model.Price.ToString("N0")₫</div>
+                <div class="price-unit">Đơn vị: @Model.Unit</div>
+            </div>
+
+            <!-- Trạng thái -->
+            @if (Model.IsSelling)
+            {
+                <div class="stock-status in-stock">
+                    <i class="status-icon">✓</i>
+                    <span>Còn hàng - Sẵn sàng giao hàng</span>
+                </div>
+            }
+            else
+            {
+                <div class="stock-status out-of-stock">
+                    <i class="status-icon">✕</i>
+                    <span>Tạm hết hàng</span>
+                </div>
+            }
+
+            <!-- Số lượng và nút mua -->
+            @if (Model.IsSelling)
+            {
+                <div class="purchase-section">
+                    <div class="quantity-box">
+                        <label class="quantity-label">Số lượng:</label>
+                        <div class="quantity-input-group">
+                            <button type="button" class="qty-decrease" onclick="decreaseQuantity()">−</button>
+                            <input type="number" id="quantity" value="1" min="1" max="99" class="qty-input" readonly />
+                            <button type="button" class="qty-increase" onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-buy-now-large" onclick="buyNow(@Model.ProductID)">
+                        <span class="btn-text">Mua Ngay</span>
+                    </button>
+                    
+                    <button class="btn-add-cart-large" onclick="addToCart(@Model.ProductID)">
+                        <span class="btn-text">Thêm vào giỏ hàng</span>
+                    </button>
+                </div>
+            }
+            else
+            {
+                <button class="btn-out-of-stock" disabled>
+                    Sản phẩm tạm hết hàng
+                </button>
+            }
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+<script>
+function changeMainImage(src, element) {
+    document.getElementById('mainImage').src = src;
+    
+    // Remove active class from all thumbnails
+    document.querySelectorAll('.thumbnail-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    
+    // Add active class to clicked thumbnail
+    if (element) {
+        element.classList.add('active');
+    }
+}
+
+function switchTab(tabName) {
+    // Hide all tab panes
+    document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.remove('active');
+    });
+    
+    // Remove active class from all buttons
+    document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected tab
+    document.getElementById('tab-' + tabName).classList.add('active');
+    event.target.classList.add('active');
+}
+
+function increaseQuantity() {
+    const input = document.getElementById('quantity');
+    const currentValue = parseInt(input.value);
+    if (currentValue < 99) {
+        input.value = currentValue + 1;
+    }
+}
+
+function decreaseQuantity() {
+    const input = document.getElementById('quantity');
+    const currentValue = parseInt(input.value);
+    if (currentValue > 1) {
+        input.value = currentValue - 1;
+    }
+}
+
+function addToCart(productId) {
+    const quantity = parseInt(document.getElementById('quantity').value);
+    if (quantity < 1 || quantity > 99) {
+        showNotification('⚠️ Số lượng không hợp lệ (1-99)', 'error');
+        return;
+    }
+    
+    fetch('/Cart/AddToCart', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: productId, quantity: quantity })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            document.querySelector('.cart-count').textContent = data.cartCount;
+            showNotification('✓ Đã thêm ' + quantity + ' sản phẩm vào giỏ hàng', 'success');
+            document.getElementById('quantity').value = 1;
+        } else {
+            showNotification('❌ ' + (data.message || 'Có lỗi xảy ra'), 'error');
+        }
+    })
+    .catch(error => {
+        showNotification('❌ Không thể thêm vào giỏ hàng', 'error');
+    });
+}
+
+function buyNow(productId) {
+    const quantity = parseInt(document.getElementById('quantity').value);
+    if (quantity < 1 || quantity > 99) {
+        showNotification('⚠️ Số lượng không hợp lệ (1-99)', 'error');
+        return;
+    }
+    
+    fetch('/Cart/AddToCart', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: productId, quantity: quantity })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            // Chuyển thẳng đến trang giỏ hàng
+            window.location.href = '/Cart';
+        } else {
+            showNotification('❌ ' + (data.message || 'Có lỗi xảy ra'), 'error');
+        }
+    })
+    .catch(error => {
+        showNotification('❌ Không thể mua sản phẩm', 'error');
+    });
+}
+
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.className = 'notification ' + type;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    setTimeout(() => notification.classList.add('show'), 100);
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+</script>
+}

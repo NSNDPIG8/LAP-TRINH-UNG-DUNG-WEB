@@ -1,0 +1,219 @@
+﻿@model SV22T1020436.Models.Common.PagedResult<SV22T1020436.Models.Catalog.Product>
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="container" id="products">
+    <div class="shop-layout">
+        <!-- Sidebar Filter -->
+        <aside class="filter-sidebar">
+            <div class="filter-box">
+                <h3 class="filter-title">Tìm kiếm nâng cao</h3>
+                
+                <form method="get" action="/" id="filterForm">
+                    <!-- Tìm kiếm -->
+                    <div class="filter-section">
+                        <label class="filter-label">Tìm kiếm</label>
+                        <input type="text" 
+                               name="search" 
+                               placeholder="Tên sản phẩm..." 
+                               value="@ViewBag.Search" 
+                               class="filter-input" />
+                    </div>
+
+                    <!-- Loại hàng -->
+                    <div class="filter-section">
+                        <label class="filter-label">Loại hàng</label>
+                        <select name="categoryId" class="filter-select">
+                            <option value="0">Tất cả</option>
+                            @if (ViewBag.Categories != null)
+                            {
+                                var categories = ViewBag.Categories as List<SV22T1020436.Models.Catalog.Category>;
+                                if (categories != null)
+                                {
+                                    foreach (var cat in categories)
+                                    {
+                                        if (cat.CategoryID == ViewBag.CategoryId)
+                                        {
+                                            <option value="@cat.CategoryID" selected>@cat.CategoryName</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@cat.CategoryID">@cat.CategoryName</option>
+                                        }
+                                    }
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Khoảng giá -->
+                    <div class="filter-section">
+                        <label class="filter-label">Khoảng giá</label>
+                        <div class="price-inputs">
+                            <input type="number" 
+                                   name="minPrice" 
+                                   placeholder="Từ" 
+                                   value="@(ViewBag.MinPrice > 0 ? ViewBag.MinPrice : "")" 
+                                   class="filter-input price-input" 
+                                   min="0" 
+                                   step="10000" />
+                            <span class="price-separator">-</span>
+                            <input type="number" 
+                                   name="maxPrice" 
+                                   placeholder="Đến" 
+                                   value="@(ViewBag.MaxPrice > 0 ? ViewBag.MaxPrice : "")" 
+                                   class="filter-input price-input" 
+                                   min="0" 
+                                   step="10000" />
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-filter-apply">Áp dụng</button>
+                        <a href="/" class="btn-filter-reset">Xóa lọc</a>
+                    </div>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="products-content">
+            @if (!string.IsNullOrEmpty(ViewBag.Search) || ViewBag.CategoryId > 0 || ViewBag.MinPrice > 0 || ViewBag.MaxPrice > 0)
+            {
+                <div class="search-info">
+                    <p>
+                        Tìm thấy <strong>@Model.RowCount sản phẩm</strong>
+                        @if (!string.IsNullOrEmpty(ViewBag.Search))
+                        {
+                            <span> với từ khóa "<strong>@ViewBag.Search</strong>"</span>
+                        }
+                        @if (ViewBag.CategoryId > 0)
+                        {
+                            var categories = ViewBag.Categories as List<SV22T1020436.Models.Catalog.Category>;
+                            var selectedCat = categories?.FirstOrDefault(c => c.CategoryID == ViewBag.CategoryId);
+                            if (selectedCat != null)
+                            {
+                                <span> trong loại <strong>@selectedCat.CategoryName</strong></span>
+                            }
+                        }
+                        @if ((ViewBag.MinPrice as decimal?) > 0 || (ViewBag.MaxPrice as decimal?) > 0)
+                        {
+                            <span> với giá 
+                                @if ((ViewBag.MinPrice as decimal?) > 0 && (ViewBag.MaxPrice as decimal?) > 0)
+                                {
+                                    <strong>@ViewBag.MinPrice.ToString("N0")₫ - @ViewBag.MaxPrice.ToString("N0")₫</strong>
+                                }
+                                else if ((ViewBag.MinPrice as decimal?) > 0)
+                                {
+                                    <strong>từ @ViewBag.MinPrice.ToString("N0")₫</strong>
+                                }
+                                else
+                                {
+                                    <strong>đến @ViewBag.MaxPrice.ToString("N0")₫</strong>
+                                }
+                            </span>
+                        }
+                    </p>
+                </div>
+            }
+
+            <div class="products-grid">
+        @foreach (var product in Model.DataItems)
+        {
+            <div class="product-card">
+                <a href="/Home/ProductDetail/@product.ProductID">
+                    <div class="product-image">
+                        @if (!product.IsSelling)
+                        {
+                            <span class="badge-sold-out">Hết hàng</span>
+                        }
+                        <img src="/images/default-product.jpg" alt="@product.ProductName" />
+                    </div>
+                </a>
+                <div class="product-info">
+                    <h3>@product.ProductName</h3>
+                    <p class="product-price">@product.Price.ToString("N0")₫</p>
+                    
+                    <div class="product-actions">
+                        <a href="/Home/ProductDetail/@product.ProductID" class="btn-view">
+                            Xem
+                        </a>
+                        @if (product.IsSelling)
+                        {
+                            <button class="btn-add-cart" onclick="addToCart(@product.ProductID)">
+                                Thêm Vào Giỏ
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="btn-add-cart" disabled>
+                                Hết hàng
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+            </div>
+
+            @if (Model.PageCount > 1)
+            {
+                <div class="pagination">
+            @if (Model.Page > 1)
+            {
+                <a href="/?page=@(Model.Page - 1)&search=@ViewBag.Search&categoryId=@ViewBag.CategoryId&minPrice=@ViewBag.MinPrice&maxPrice=@ViewBag.MaxPrice" class="page-link">‹ Trước</a>
+            }
+            @for (int i = 1; i <= Model.PageCount; i++)
+            {
+                @if (i == 1 || i == Model.PageCount || (i >= Model.Page - 2 && i <= Model.Page + 2))
+                {
+                    <a href="/?page=@i&search=@ViewBag.Search&categoryId=@ViewBag.CategoryId&minPrice=@ViewBag.MinPrice&maxPrice=@ViewBag.MaxPrice" 
+                       class="page-link @(i == Model.Page ? "active" : "")">@i</a>
+                }
+                else if (i == Model.Page - 3 || i == Model.Page + 3)
+                {
+                    <span class="page-dots">...</span>
+                }
+            }
+            @if (Model.Page < Model.PageCount)
+            {
+                <a href="/?page=@(Model.Page + 1)&search=@ViewBag.Search&categoryId=@ViewBag.CategoryId&minPrice=@ViewBag.MinPrice&maxPrice=@ViewBag.MaxPrice" class="page-link">Sau ›</a>
+                }
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function addToCart(productId) {
+    fetch('/Cart/AddToCart', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: productId, quantity: 1 })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            document.querySelector('.cart-count').textContent = data.cartCount;
+            showNotification('✓ Đã thêm vào giỏ hàng');
+        }
+    });
+}
+
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    setTimeout(() => notification.classList.add('show'), 100);
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => notification.remove(), 300);
+    }, 2000);
+}
+</script>
+}

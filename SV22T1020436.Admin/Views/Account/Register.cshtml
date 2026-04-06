@@ -1,0 +1,115 @@
+@{
+    ViewBag.Title = "Đăng ký tài khoản";
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Đăng ký - LiteCommerce</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <link rel="stylesheet" href="@Url.Content("~/lib/overlay-scrollbars/overlayscrollbars.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/lib/bootstrap/bootstrap-icons.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/lib/adminlte/css/adminlte.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/site.css")" />
+</head>
+
+<body class="login-page bg-body-secondary">
+    <div class="login-box">
+        <div class="login-logo">
+            <a><b>TNP</b> Shop</a>
+        </div>
+        <!-- /.login-logo -->
+        <div class="card">
+            <div class="card-body login-card-body">
+                <p class="login-box-msg">Đăng ký tài khoản mới</p>
+                
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.Error
+                    </div>
+                }
+                
+                @if (ViewBag.Message != null)
+                {
+                    <div class="alert alert-success">
+                        @ViewBag.Message
+                    </div>
+                }
+                
+                <form action="~/Account/Register" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Tên đăng nhập</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="userName" placeholder="Nhập tên đăng nhập" required />
+                            <div class="input-group-text"><span class="bi bi-person"></span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Họ và tên</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="displayName" placeholder="Nhập họ và tên" required />
+                            <div class="input-group-text"><span class="bi bi-person-badge"></span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <div class="input-group">
+                            <input type="email" class="form-control" name="email" placeholder="Nhập email" required />
+                            <div class="input-group-text"><span class="bi bi-envelope"></span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Mật khẩu</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" name="password" placeholder="Nhập mật khẩu" required minlength="6" />
+                            <div class="input-group-text"><span class="bi bi-lock-fill"></span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Xác nhận mật khẩu</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" name="confirmPassword" placeholder="Nhập lại mật khẩu" required />
+                            <div class="input-group-text"><span class="bi bi-lock-fill"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Đăng ký</button>
+                            </div>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!--end::Row-->
+                </form>
+
+                <div class="social-auth-links text-center mb-3">
+                    <p>- HOẶC -</p>
+                    <a href="~/Account/Login" class="btn btn-block btn-danger">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                        Đăng nhập
+                    </a>
+                </div>
+                <!-- /.social-auth-links -->
+
+            </div>
+            <!-- /.login-card-body -->
+        </div>
+    </div>
+    <!-- /.login-box -->
+
+    <!-- jQuery -->
+    <script src="@Url.Content("~/lib/jquery/jquery.min.js")"></script>
+    <!-- Bootstrap 4 -->
+    <script src="@Url.Content("~/lib/bootstrap/js/bootstrap.bundle.min.js")"></script>
+    <!-- AdminLTE App -->
+    <script src="@Url.Content("~/lib/adminlte/js/adminlte.min.js")"></script>
+</body>
+</html>

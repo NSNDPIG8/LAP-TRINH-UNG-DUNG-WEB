@@ -1,0 +1,89 @@
+@model SV22T1020436.Models.Partner.Customer
+@{
+    ViewData["Title"] = "Thông tin cá nhân";
+}
+
+<div class="profile-container">
+    <div class="container">
+        <div class="profile-card">
+            <h2>Thông tin cá nhân</h2>
+
+            @if (ViewBag.Success != null)
+            {
+                <div class="alert alert-success">@ViewBag.Success</div>
+            }
+
+            <form method="post" enctype="multipart/form-data">
+                <div class="profile-avatar-section">
+                    <div class="avatar-preview">
+                        <img id="avatarPreview" src="@(string.IsNullOrEmpty(Model.Photo) ? "/images/default-avatar.svg" : "/images/customers/" + Model.Photo)" alt="Avatar" />
+                    </div>
+                    <div class="avatar-upload">
+                        <label for="photoUpload" class="btn-secondary">Chọn ảnh</label>
+                        <input type="file" id="photoUpload" name="photoFile" accept="image/*" style="display: none;" onchange="previewAvatar(this)" />
+                        <p class="avatar-hint">JPG, PNG, GIF tối đa 2MB</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Họ và tên</label>
+                    <input type="text" name="CustomerName" value="@Model.CustomerName" required class="form-control" />
+                    <span class="text-danger">@Html.ValidationMessage("CustomerName")</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="Email" value="@Model.Email" required class="form-control" />
+                    <span class="text-danger">@Html.ValidationMessage("Email")</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" name="Phone" value="@Model.Phone" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Địa chỉ</label>
+                    <input type="text" name="Address" value="@Model.Address" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Tỉnh/Thành phố</label>
+                    <select class="form-control" name="Province">
+                        <option value="">-- Chọn Tỉnh/Thành --</option>
+                        @foreach (var province in ProvinceHelper.GetProvinces())
+                        {
+                            if (province == Model.Province)
+                            {
+                                <option value="@province" selected>@province</option>
+                            }
+                            else
+                            {
+                                <option value="@province">@province</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="profile-actions">
+                    <button type="submit" class="btn-primary">Cập nhật thông tin</button>
+                    <a href="/Account/ChangePassword" class="btn-secondary">Đổi mật khẩu</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function previewAvatar(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('avatarPreview').src = e.target.result;
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+}

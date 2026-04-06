@@ -1,0 +1,237 @@
+﻿# Các Controller và Action dự kiến (các chức năng dự kiến)
+
+## Home
+- Home/Index
+
+## Account
+- Account/Login
+- Account/Logout
+- Account/ChangePassword
+
+## Supplier
+- Supplier/Index    
+- Supplier/Create
+- Supplier/Edit/{id}
+- Supplier/Delete/{id}
+
+## Customer
+- Customer/Index
+- Customer/Create
+- Customer/Edit/{id}
+- Customer/Delete/{id}
+- Customer/ChangePassword/{id}
+
+## Shipper
+- Shipper/Index
+- Shipper/Create
+- Shipper/Edit/{id}
+- Shipper/Delete/{id}
+
+## Employee
+- Employee/Index
+- Employee/Create
+- Employee/Edit/{id}
+- Employee/Delete/{id}
+- Employee/ChangePassword/{id}
+- Employee/ChangeRole/{id}
+
+## Category
+- Category/Index
+- Category/Create
+- Category/Edit/{id}
+- Category/Delete/{id}
+
+## Product
+- Product/Index
+- Product/Create
+- Product/Edit/{id}
+- Product/Delete/{id}
+- Product/ListAttributes/{id}
+- Product/CreateAttribute/{id}
+- Product/EditAttribute/{id}?attributeId={attributeId}
+- Product/DeleteAttribute/{id}?attributeId={attributeId}
+- Product/ListPhotos/{id}
+- Product/CreatePhoto/{id}
+- Product/EditPhoto/{id}?photoId={photoId}
+- Product/DeletePhoto/{id}?photoId={photoId}
+
+## Order
+- Order/Index
+- Order/Search
+- Order/Create
+- Order/Detail/{id}
+- Order/EditCartItem/{id}?productId={productId}
+- Order/DeleteCartItem/{id}?productId={productId}
+- Order/ClearCart
+- Order/Accept/{id}
+- Order/Shipping/{id}
+- Order/Finish/{id}
+- Order/Reject/{id}
+- Order/Cancel/{id}
+- Order/Delete/{id}
+
+
+
+2 Thuật ngữ:
+ - Authentication: Xác thực (đăng nhập)
+ - Authorization: Phân quyền (quyền hạn)
+ - CRUD: Create, Read, Update, Delete (Tạo, Đọc, Cập nhật, Xóa)
+
+ -section: là lưu trong bộ nhớ của trình duyệt, khi đóng trình duyệt thì dữ liệu sẽ bị mất
+ -cookie: là lưu trong bộ nhớ của trình duyệt, khi đóng trình duyệt thì dữ liệu sẽ không bị mất, có thể thiết lập thời gian hết hạn
+
+
+DANH SÁCH CÁC CHỨC NĂNG ĐÃ HOÀN THÀNH
+PHẦN ADMIN (Quản trị hệ thống)
+1. QUẢN LÝ TÀI KHOẢN (Account)
+Đăng nhập vào hệ thống
+
+Đăng xuất khỏi hệ thống
+
+Đổi mật khẩu tài khoản đăng nhập
+
+2. QUẢN LÝ NHÀ CUNG CẤP (Supplier)
+Xem danh sách tất cả nhà cung cấp
+
+Thêm mới nhà cung cấp
+
+Chỉnh sửa thông tin nhà cung cấp
+
+Xóa nhà cung cấp khỏi hệ thống
+
+3. QUẢN LÝ KHÁCH HÀNG (Customer)
+Xem danh sách tất cả khách hàng
+
+Thêm mới khách hàng
+
+Chỉnh sửa thông tin khách hàng
+
+Xóa khách hàng khỏi hệ thống
+
+Đổi mật khẩu cho khách hàng
+
+4. QUẢN LÝ NGƯỜI VẬN CHUYỂN (Shipper)
+Xem danh sách tất cả người vận chuyển
+
+Thêm mới người vận chuyển
+
+Chỉnh sửa thông tin người vận chuyển
+
+Xóa người vận chuyển khỏi hệ thống
+
+5. QUẢN LÝ NHÂN VIÊN (Employee)
+Xem danh sách tất cả nhân viên
+
+Thêm mới nhân viên
+
+Chỉnh sửa thông tin nhân viên
+
+Xóa nhân viên khỏi hệ thống
+
+Đổi mật khẩu cho nhân viên
+
+Thay đổi vai trò (phân quyền) cho nhân viên
+
+6. QUẢN LÝ DANH MỤC SẢN PHẨM (Category)
+Xem danh sách tất cả danh mục
+
+Thêm mới danh mục sản phẩm
+
+Chỉnh sửa thông tin danh mục
+
+Xóa danh mục khỏi hệ thống
+
+7. QUẢN LÝ SẢN PHẨM (Product)
+Xem danh sách tất cả sản phẩm
+
+Thêm mới sản phẩm
+
+Chỉnh sửa thông tin sản phẩm
+
+Xóa sản phẩm khỏi hệ thống
+
+Quản lý thuộc tính sản phẩm (Product Attributes)
+Xem danh sách thuộc tính của sản phẩm
+
+Thêm thuộc tính mới cho sản phẩm
+
+Chỉnh sửa thuộc tính sản phẩm
+
+Xóa thuộc tính sản phẩm
+
+Quản lý hình ảnh sản phẩm (Product Photos)
+Xem danh sách hình ảnh của sản phẩm
+
+Thêm hình ảnh mới cho sản phẩm
+
+Chỉnh sửa thông tin hình ảnh sản phẩm
+
+Xóa hình ảnh sản phẩm
+
+8. QUẢN LÝ ĐƠN HÀNG (Order)
+Xem danh sách tất cả đơn hàng
+
+Tìm kiếm đơn hàng theo điều kiện
+
+Tạo đơn hàng mới
+
+Chi tiết đơn hàng
+Xem chi tiết thông tin đơn hàng
+
+Chỉnh sửa sản phẩm trong giỏ hàng
+
+Xóa sản phẩm khỏi giỏ hàng
+
+Xóa toàn bộ giỏ hàng
+
+Xử lý trạng thái đơn hàng
+Chấp nhận đơn hàng
+
+Chuyển trạng thái đang giao hàng
+
+Hoàn thành đơn hàng
+
+Từ chối đơn hàng
+
+Hủy đơn hàng
+
+Xóa đơn hàng khỏi hệ thống
+
+PHẦN SHOP (Giao diện khách hàng)
+1. TRANG CHỦ (Home)
+Hiển thị trang chủ website
+
+Xem danh sách sản phẩm nổi bật
+
+2. GIỎ HÀNG (Cart)
+Xem giỏ hàng hiện tại
+
+Thêm sản phẩm vào giỏ hàng
+
+Cập nhật số lượng sản phẩm trong giỏ hàng
+
+Xóa sản phẩm khỏi giỏ hàng
+
+Tính tổng tiền giỏ hàng
+
+GHI CHÚ KỸ THUẬT
+Các thuật ngữ quan trọng:
+Authentication: Xác thực người dùng (đăng nhập)
+
+Authorization: Phân quyền truy cập (quyền hạn)
+
+CRUD: Tạo mới, Đọc dữ liệu, Cập nhật, Xóa (Create, Read, Update, Delete)
+
+Lưu trữ dữ liệu:
+Session: Lưu trữ tạm thời trên trình duyệt, mất dữ liệu khi đóng trình duyệt
+
+Cookie: Lưu trữ lâu dài trên trình duyệt, có thể thiết lập thời gian hết hạn
+
+TÍNH NĂNG BẢO MẬT
+Xác thực người dùng trước khi truy cập hệ thống
+
+Phân quyền theo vai trò người dùng
+
+Mã hóa mật khẩu người dùng
+
+Bảo vệ các chức năng quản trị chỉ dành cho admin	

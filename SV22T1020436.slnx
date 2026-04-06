@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Applications/">
+    <Project Path="SV22T1020436.Admin/SV22T1020436.Admin.csproj" />
+    <Project Path="SV22T1020436.Shop/SV22T1020436.Shop.csproj" />
+  </Folder>
+  <Folder Name="/Libraries/">
+    <Project Path="SV22T1020436.BusinessLayers/SV22T1020436.BusinessLayers.csproj" />
+    <Project Path="SV22T1020436.DataLayers/SV22T1020436.DataLayers.csproj" />
+    <Project Path="SV22T1020436.Models/SV22T1020436.Models.csproj" />
+  </Folder>
+  <Folder Name="/Notes/">
+    <File Path="note." />
+  </Folder>
+</Solution>

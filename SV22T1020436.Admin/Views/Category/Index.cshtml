@@ -1,0 +1,58 @@
+﻿@model PaginationSearchInput
+@{
+    ViewBag.Title = "Quản lý loại hàng";
+}
+
+@section PageToolBar {
+    <a href="~/Category/Create" class="btn btn-primary shadow-sm">
+        <i class="bi bi-plus-circle me-1"></i>
+        Bổ sung loại hàng
+    </a>
+}
+
+<div class="card mb-3 shadow-sm border-0">
+    <div class="card-body">
+        @* Form sử dụng kỹ thuật AJAX Search *@
+        <form id="formSearch"
+              method="get"
+              action="~/Category/Search"
+              data-target="searchResult"
+              onsubmit="paginationSearch(arguments[0], this, 1)">
+
+            <div class="input-group">
+                @* Lưu trữ PageSize từ Model *@
+                <input type="hidden" asp-for="PageSize" />
+
+                <input type="text"
+                       asp-for="SearchValue"
+                       class="form-control"
+                       placeholder="Nhập tên loại hàng cần tìm..."
+                       autofocus />
+
+                <button type="submit" class="btn btn-info px-4">
+                    <i class="bi bi-search me-1"></i> Tìm kiếm
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@* Khu vực hiển thị kết quả trả về từ AJAX (Partial View Search) *@
+<div id="searchResult" class="mt-3">
+    <div class="text-center p-5 text-muted">
+        <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+        Đang tải dữ liệu...
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Khi trang web tải xong, tự động kích hoạt tìm kiếm lần đầu (trang 1)
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchForm = document.getElementById("formSearch");
+            if (searchForm) {
+                paginationSearch(null, searchForm, 1);
+            }
+        });
+    </script>
+}

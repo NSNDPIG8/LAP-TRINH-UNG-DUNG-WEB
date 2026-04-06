@@ -1,0 +1,93 @@
+﻿@model List<ProductAttribute>
+@{
+    Layout = null;
+    int productID = ViewBag.ProductID ?? (Model.FirstOrDefault()?.ProductID ?? 0);
+}
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="card card-success card-outline mt-4 shadow-sm">
+            <div class="card-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h6 id="attributes" class="card-title mb-0 fw-bold">
+                            <i class="bi bi-list-check me-2 text-success"></i>
+                            Thuộc tính mặt hàng
+                        </h6>
+                    </div>
+                    <div class="col text-end">
+                        @if (productID > 0)
+                        {
+                            <a class="btn btn-sm btn-primary px-3 shadow-sm" href="~/Product/CreateAttribute/@productID">
+                                <i class="bi bi-plus-lg me-1"></i>
+                                Thêm thuộc tính
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark fw-normal p-2">
+                                <i class="bi bi-info-circle me-1"></i> Lưu mặt hàng trước để thêm thuộc tính
+                            </span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">Tên thuộc tính</th>
+                                <th>Giá trị</th>
+                                <th style="width:120px" class="text-center">Thứ tự</th>
+                                <th style="width:120px" class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model == null || Model.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted italic">
+                                        <i class="bi bi-folder-x me-1"></i> Chưa có thuộc tính nào được đăng ký
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                foreach (var item in Model.OrderBy(x => x.DisplayOrder))
+                                {
+                                    <tr>
+                                        <td class="ps-3 fw-semibold text-primary">@item.AttributeName</td>
+                                        <td>@item.AttributeValue</td>
+                                        <td class="text-center">@item.DisplayOrder</td>
+                                        <td class="text-center text-nowrap">
+                                            <div class="btn-group">
+                                                <a class="btn btn-xs btn-outline-primary"
+                                                   href="~/Product/EditAttribute/@productID?attributeId=@item.AttributeID"
+                                                   title="Chỉnh sửa">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a class="btn btn-xs btn-outline-danger"
+                                                   href="~/Product/DeleteAttribute/@productID?attributeId=@item.AttributeID"
+                                                   title="Xóa">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            @if (Model != null && Model.Count > 0)
+            {
+                <div class="card-footer bg-white py-2 text-muted small italic">
+                    Tổng số: <strong>@Model.Count</strong> thuộc tính
+                </div>
+            }
+        </div>
+    </div>
+</div>

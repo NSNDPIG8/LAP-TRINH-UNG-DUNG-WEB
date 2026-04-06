@@ -1,0 +1,163 @@
+@model List<SV22T1020436.Models.Sales.OrderDetailViewInfo>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<link rel="stylesheet" href="~/css/cart.css" />
+
+<div class="cart-page">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="cart-breadcrumb">
+            <a href="/">Trang chủ</a>
+            <span class="separator">›</span>
+            <span class="current">Giỏ hàng</span>
+        </div>
+
+        <h1 class="cart-title">Giỏ hàng của bạn</h1>
+
+        @if (Model.Count == 0)
+        {
+            <div class="empty-cart-section">
+                <div class="empty-cart-icon">🛒</div>
+                <h2 class="empty-cart-title">Giỏ hàng trống</h2>
+                <p class="empty-cart-text">Bạn chưa có sản phẩm nào trong giỏ hàng</p>
+                <a href="/" class="btn-shop-now">Mua sắm ngay</a>
+            </div>
+        }
+        else
+        {
+            <div class="cart-layout">
+                <!-- Danh sách sản phẩm -->
+                <div class="cart-main">
+                    <div class="cart-items-section">
+                        <div class="cart-items-header">
+                            <div class="header-product">Sản phẩm</div>
+                            <div class="header-price">Đơn giá</div>
+                            <div class="header-quantity">Số lượng</div>
+                            <div class="header-total">Thành tiền</div>
+                            <div class="header-action"></div>
+                        </div>
+
+                        <div class="cart-items-list">
+                            @foreach (var item in Model)
+                            {
+                                <div class="cart-item-row" data-product-id="@item.ProductID">
+                                    <div class="item-product">
+                                        <img src="/images/default-product.jpg" 
+                                             alt="@item.ProductName" 
+                                             class="item-image" />
+                                        <div class="item-details">
+                                            <h3 class="item-name">@item.ProductName</h3>
+                                            <p class="item-unit">Đơn vị: @item.Unit</p>
+                                        </div>
+                                    </div>
+                                    <div class="item-price">
+                                        @item.SalePrice.ToString("N0")₫
+                                    </div>
+                                    <div class="item-quantity">
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn qty-decrease" onclick="updateQuantity(@item.ProductID, -1)">−</button>
+                                            <input type="number" 
+                                                   class="qty-input" 
+                                                   value="@item.Quantity" 
+                                                   min="1" 
+                                                   max="99" 
+                                                   readonly />
+                                            <button class="qty-btn qty-increase" onclick="updateQuantity(@item.ProductID, 1)">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="item-total">
+                                        @((item.Quantity * item.SalePrice).ToString("N0"))₫
+                                    </div>
+                                    <div class="item-action">
+                                        <button class="btn-remove-item" onclick="removeItem(@item.ProductID)" title="Xóa sản phẩm">
+                                            <span class="remove-icon">×</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="cart-actions-bottom">
+                        <a href="/" class="btn-continue-shopping">
+                            <span>← Tiếp tục mua sắm</span>
+                        </a>
+                        <button class="btn-clear-cart" onclick="confirmClearCart()">
+                            Xóa giỏ hàng
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tóm tắt đơn hàng -->
+                <div class="cart-sidebar">
+                    <div class="cart-summary-box">
+                        <h2 class="summary-title">Tóm tắt đơn hàng</h2>
+                        
+                        <div class="summary-row">
+                            <span class="summary-label">Tạm tính (@Model.Count sản phẩm):</span>
+                            <span class="summary-value">@Model.Sum(m => m.Quantity * m.SalePrice).ToString("N0")₫</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span class="summary-label">Phí vận chuyển:</span>
+                            <span class="summary-value summary-shipping">Miễn phí</span>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-total-row">
+                            <span class="total-label">Tổng cộng:</span>
+                            <span class="total-value">@Model.Sum(m => m.Quantity * m.SalePrice).ToString("N0")₫</span>
+                        </div>
+
+                        <button class="btn-checkout" onclick="window.location.href='/Order/Checkout'">
+                            Tiến hành thanh toán
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function updateQuantity(productId, change) {
+    fetch('/Cart/UpdateQuantity', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: productId, quantity: change })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    });
+}
+
+function removeItem(productId) {
+    if (confirm('Xóa sản phẩm này khỏi giỏ hàng?')) {
+        fetch('/Cart/RemoveItem', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId: productId })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            }
+        });
+    }
+}
+
+function confirmClearCart() {
+    if (confirm('Xóa tất cả sản phẩm trong giỏ hàng?')) {
+        window.location.href = '/Cart/ClearCart';
+    }
+}
+</script>
+}

@@ -1,0 +1,86 @@
+﻿@model ProductPhoto
+@{
+    ViewBag.Title = "Xóa ảnh mặt hàng";
+}
+
+@section PageToolBar {
+    <div class="btn-group shadow-sm">
+        <button type="submit" form="formDelete" class="btn btn-danger px-4">
+            <i class="bi bi-trash-fill me-1"></i>
+            Xác nhận xóa
+        </button>
+        <a href="~/Product/Edit/@Model.ProductID#photos" class="btn btn-outline-secondary ms-1">
+            <i class="bi bi-arrow-left"></i>
+            Quay lại
+        </a>
+    </div>
+}
+
+<div class="row justify-content-center mt-3">
+    <div class="col-12 col-md-10 col-lg-8">
+        <div class="card card-danger card-outline shadow">
+            <div class="card-header">
+                <h5 class="card-title mb-0 fw-bold text-danger">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    Xác nhận xóa ảnh
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <form id="formDelete" method="post" action="~/Product/DeletePhoto/@Model.ProductID?photoId=@Model.PhotoID">
+                    @Html.AntiForgeryToken()
+
+                    <div class="alert alert-warning border-warning d-flex align-items-center mb-4 shadow-sm">
+                        <i class="bi bi-info-circle-fill fs-5 me-3"></i>
+                        <div>
+                            Bạn có chắc chắn muốn xóa ảnh này không? Thao tác này không thể hoàn tác.
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center">
+                        <!-- PHẦN XEM TRƯỚC ẢNH -->
+                        <div class="col-md-5 text-center mb-3 mb-md-0">
+                            <div class="p-2 border rounded bg-light">
+                                <img src="~/images/products/@(string.IsNullOrWhiteSpace(Model.Photo) ? "nophoto.png" : Model.Photo)"
+                                     class="img-fluid rounded shadow-sm"
+                                     style="max-height: 250px; object-fit: contain;"
+                                     alt="Ảnh mặt hàng" />
+                            </div>
+                        </div>
+
+                        <!-- THÔNG TIN CHI TIẾT -->
+                        <div class="col-md-7">
+                            <h6 class="text-muted text-uppercase fw-bold mb-3 small">Thông tin tệp tin</h6>
+                            <dl class="row mb-0">
+                                <dt class="col-sm-4 text-muted">Tên file:</dt>
+                                <dd class="col-sm-8 fw-bold text-break">@Model.Photo</dd>
+
+                                <dt class="col-sm-4 text-muted">Mô tả:</dt>
+                                <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Description) ? "(Không có mô tả)" : Model.Description)</dd>
+
+                                <dt class="col-sm-4 text-muted">Thứ tự:</dt>
+                                <dd class="col-sm-8">@Model.DisplayOrder</dd>
+
+                                <dt class="col-sm-4 text-muted">Trạng thái:</dt>
+                                <dd class="col-sm-8">
+                                    @if (Model.IsHidden)
+                                    {
+                                        <span class="badge bg-secondary px-2"><i class="bi bi-eye-slash me-1"></i>Đang ẩn</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success px-2"><i class="bi bi-eye me-1"></i>Đang hiển thị</span>
+                                    }
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-footer bg-white text-center py-2">
+                <small class="text-muted small italic">Sản phẩm mã số: #@Model.ProductID</small>
+            </div>
+        </div>
+    </div>
+</div>

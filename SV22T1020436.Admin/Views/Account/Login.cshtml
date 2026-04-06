@@ -1,0 +1,78 @@
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>LiteCommerce</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <link rel="stylesheet" href="@Url.Content("~/lib/overlay-scrollbars/overlayscrollbars.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/lib/bootstrap/bootstrap-icons.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/lib/adminlte/css/adminlte.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/site.css")" />
+</head>
+
+<body class="login-page bg-body-secondary">
+    <div class="login-box">
+        <div class="login-logo">
+            <a><b>TNP</b> Shop</a>
+        </div>
+        <!-- /.login-logo -->
+        <div class="card">
+            <div class="card-body login-card-body">
+                <p class="login-box-msg">Đăng nhập</p>
+                
+                <form action="~/Account/Login" method="post">
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" name="email" placeholder="Email" value="@ViewBag.Email" autofocus />
+                        <div class="input-group-text"><span class="bi bi-envelope"></span></div>
+                    </div>
+                    <div class="input-group mb-3">
+                        <input type="password" class="form-control" name="password" placeholder="Password" />
+                        <div class="input-group-text"><span class="bi bi-lock-fill"></span></div>
+                    </div>
+                    
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+      
+                    <!--begin::Row-->
+                    <div class="row">                        
+                        <div class="col-12">
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                            </div>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!--end::Row-->
+                </form>
+                
+                <div class="social-auth-links text-center mb-3 mt-3">
+                    <p>- HOẶC -</p>
+                    <a href="~/Account/Register" class="btn btn-block btn-success">
+                        <i class="bi bi-person-plus me-2"></i>
+                        Đăng ký tài khoản mới
+                    </a>
+                </div>
+                <!-- /.social-auth-links -->
+                
+            </div>
+            <!-- /.login-card-body -->
+        </div>
+    </div>
+    <!-- /.login-box -->
+
+    <script src="@Url.Content("~/lib/overlay-scrollbars/overlayscrollbars.browser.es6.min.js")"></script>
+    <script src="@Url.Content("~/lib/popperjs/popper.min.js")"></script>
+    <script src="@Url.Content("~/lib/bootstrap/bootstrap.bundle.min.js")"></script>
+    <script type="module" src="@Url.Content("~/lib/adminlte/js/adminlte.js")"></script>
+
+</body>
+
+</html>

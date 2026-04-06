@@ -1,0 +1,85 @@
+﻿@model Supplier
+@{
+    ViewBag.Title = "Bổ sung nhà cung cấp";
+}
+
+<div class="card card-primary card-outline shadow-sm">
+    <div class="card-header">
+        <h3 class="card-title fw-bold">
+            <i class="bi bi-plus-circle-fill me-2 text-primary"></i> Thông tin nhà cung cấp mới
+        </h3>
+    </div>
+
+    <form action="~/Supplier/Save" method="post">
+        @Html.AntiForgeryToken()
+
+        @* Hidden field để Controller nhận biết đây là thêm mới (Id = 0) *@
+        <input type="hidden" asp-for="SupplierID" value="0" />
+
+        <div class="card-body">
+            <div class="form-group mb-3">
+                <label class="fw-bold">Tên nhà cung cấp:</label>
+                <input type="text" class="form-control" asp-for="SupplierName"
+                       placeholder="Nhập tên công ty/nhà cung cấp" autofocus required>
+                <span asp-validation-for="SupplierName" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="fw-bold">Tên giao dịch (Người liên hệ):</label>
+                <input type="text" class="form-control" asp-for="ContactName"
+                       placeholder="Nhập tên người đại diện liên hệ">
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group mb-3">
+                        <label class="fw-bold">Điện thoại:</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                            <input type="text" class="form-control" asp-for="Phone" placeholder="Số điện thoại">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group mb-3">
+                        <label class="fw-bold">Email:</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control" asp-for="Email" placeholder="địa_chỉ_email@gmail.com">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="fw-bold">Địa chỉ:</label>
+                <input type="text" class="form-control" asp-for="Address" placeholder="Số nhà, tên đường...">
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="fw-bold">Tỉnh thành:</label>
+                <select class="form-select select2" asp-for="Province">
+                    <option value="">-- Chọn tỉnh thành --</option>
+                    @foreach (var item in (await SelectListHelper.Provinces()))
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+                <span asp-validation-for="Province" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="card-footer bg-light">
+            <button type="submit" class="btn btn-primary shadow-sm px-4">
+                <i class="bi bi-save me-1"></i> Lưu dữ liệu
+            </button>
+            <a href="~/Supplier" class="btn btn-outline-secondary ms-2">
+                <i class="bi bi-arrow-left me-1"></i> Quay lại
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,144 @@
+/* Modal Overlay */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+}
+
+.modal-overlay.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal Box */
+.modal-box {
+    background: white;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* Modal Header - Đơn giản, không icon */
+.modal-header {
+    padding: 20px 24px;
+    background: #2c3e50;
+    color: white;
+}
+
+.modal-header.warning {
+    background: #e74c3c;
+}
+
+.modal-header.success {
+    background: #27ae60;
+}
+
+.modal-header-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 24px;
+}
+
+.modal-message {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.modal-detail {
+    margin-top: 16px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.modal-detail-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.modal-detail-item:last-child {
+    margin-bottom: 0;
+}
+
+.modal-detail-label {
+    color: #666;
+}
+
+.modal-detail-value {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Modal Footer */
+.modal-footer {
+    padding: 16px 24px;
+    background: #fafafa;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* Modal Buttons - Đơn giản */
+.modal-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.modal-btn-cancel {
+    background: #e0e0e0;
+    color: #555;
+}
+
+.modal-btn-cancel:hover {
+    opacity: 0.8;
+}
+
+.modal-btn-confirm {
+    background: #2c3e50;
+    color: white;
+}
+
+.modal-btn-confirm:hover {
+    opacity: 0.9;
+}
+
+.modal-btn-confirm.danger {
+    background: #e74c3c;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .modal-box {
+        width: 95%;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+    }
+
+    .modal-btn {
+        width: 100%;
+    }
+}

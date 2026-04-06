@@ -1,0 +1,57 @@
+﻿@using SV22T1020436.Shop
+@using SV22T1020436.Models.Sales
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - T-Shop</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/filters.css" />
+    <link rel="stylesheet" href="~/css/product-detail.css" />
+    <link rel="stylesheet" href="~/css/modal.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="/" class="logo">T-SHOP</a>
+                <div class="nav-links">
+                    @if (Context.Session.GetString("CustomerID") != null)
+                    {
+                        <a href="/Order/MyOrders">Đơn hàng</a>
+                        <a href="/Account/Profile" class="user-profile">
+                            <img src="@(string.IsNullOrEmpty(Context.Session.GetString("CustomerPhoto")) ? "/images/default-avatar.svg" : "/images/customers/" + Context.Session.GetString("CustomerPhoto"))" alt="Avatar" class="user-avatar" />
+                            <span>@Context.Session.GetString("CustomerName")</span>
+                        </a>
+                        <a href="/Account/Logout">Đăng xuất</a>
+                    }
+                    else
+                    {
+                        <a href="/Account/Login">Đăng nhập</a>
+                        <a href="/Account/Register">Đăng ký</a>
+                    }
+                    <a href="/Cart" class="cart-link">
+                        Giỏ hàng <span class="cart-count">@ShoppingCartHelper.GetCartItemCount()</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 T-Shop - Nền tảng thương mại điện tử hiện đại</p>
+            <p style="margin-top: 10px; font-size: 14px;">Hotline: 0797048437 | Email: thatthanh888@gmail.com</p>
+        </div>
+    </footer>
+
+    <script src="~/js/modal.js"></script>
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

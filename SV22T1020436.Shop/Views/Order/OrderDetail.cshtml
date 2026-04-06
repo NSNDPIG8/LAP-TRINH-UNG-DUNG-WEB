@@ -1,0 +1,71 @@
+@model SV22T1020436.Models.Sales.OrderViewInfo
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+<div class="order-detail-container">
+    <div class="container">
+        <h2>Chi tiết đơn hàng #@Model.OrderID</h2>
+
+        <div class="order-info-box">
+            <div class="info-row">
+                <span class="label">🕒 Ngày đặt:</span>
+                <span>@Model.OrderTime.ToString("dd/MM/yyyy HH:mm")</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Địa chỉ giao hàng:</span>
+                <span>@Model.DeliveryAddress, @Model.DeliveryProvince</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Trạng thái:</span>
+                <span>@Model.Status.GetDescription()</span>
+            </div>
+            @if (Model.AcceptTime != null)
+            {
+                <div class="info-row">
+                    <span class="label">✓ Ngày xác nhận:</span>
+                    <span>@Model.AcceptTime?.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+            }
+            @if (Model.FinishedTime != null)
+            {
+                <div class="info-row">
+                    <span class="label">✓ Ngày hoàn thành:</span>
+                    <span>@Model.FinishedTime?.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+            }
+        </div>
+
+        <h3>Sản phẩm trong đơn hàng</h3>
+        <div class="order-details-list">
+            @if (ViewBag.OrderDetails != null)
+            {
+                var orderDetails = ViewBag.OrderDetails as List<SV22T1020436.Models.Sales.OrderDetailViewInfo>;
+                if (orderDetails != null)
+                {
+                    @foreach (var detail in orderDetails)
+                    {
+                        <div class="order-detail-item">
+                            <img src="/images/default-product.jpg" alt="@detail.ProductName" />
+                            <div class="detail-info">
+                            <h4>@detail.ProductName</h4>
+                            <p>Số lượng: <strong>@detail.Quantity</strong> @detail.Unit</p>
+                            <p>Đơn giá: <strong>@detail.SalePrice.ToString("N0")₫</strong></p>
+                    </div>
+                    <div class="detail-total">
+                        @((detail.Quantity * detail.SalePrice).ToString("N0"))₫
+                    </div>
+                </div>
+                    }
+                }
+            }
+        </div>
+
+        <div class="order-total">
+            <span>Tổng cộng:</span>
+            <span>@((ViewBag.OrderDetails as List<SV22T1020436.Models.Sales.OrderDetailViewInfo>)?.Sum(d => d.Quantity * d.SalePrice).ToString("N0"))₫</span>
+        </div>
+
+        <a href="/Order/MyOrders" class="btn-secondary">Quay lại danh sách đơn hàng</a>
+    </div>
+</div>

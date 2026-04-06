@@ -1,0 +1,144 @@
+@model List<SV22T1020436.Models.Sales.OrderDetailViewInfo>
+@{
+    ViewData["Title"] = "Thanh toán";
+    var customer = ViewBag.Customer as SV22T1020436.Models.Partner.Customer;
+}
+
+<link rel="stylesheet" href="~/css/checkout.css" />
+
+<div class="checkout-page">
+    <div class="container">
+        <h1 class="checkout-title">Thanh toán</h1>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert-error">@ViewBag.Error</div>
+        }
+
+        <form method="post" action="/Order/PlaceOrder">
+            <div class="checkout-grid">
+                <!-- Thông tin giao hàng -->
+                <div class="checkout-main">
+                    <div class="section-box">
+                        <h3>Thông tin giao hàng</h3>
+                        
+                        <div class="form-row-group">
+                            <div class="form-row half">
+                                <input type="text" 
+                                       name="customerName" 
+                                       placeholder="Tên-Họ" 
+                                       value="@customer?.CustomerName"
+                                       required />
+                            </div>
+                            <div class="form-row half">
+                                <input type="tel" 
+                                       name="customerPhone" 
+                                       placeholder="Số điện thoại" 
+                                       value="@customer?.ContactName"
+                                       pattern="[0-9]{10,11}"
+                                       required />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <input type="email" 
+                                   name="customerEmail" 
+                                   placeholder="Email" 
+                                   value="@customer?.Email"
+                                   required />
+                        </div>
+
+                        <div class="form-row">
+                            <input type="text" 
+                                   name="deliveryAddress" 
+                                   placeholder="Địa chỉ" 
+                                   value="@customer?.Address"
+                                   required />
+                        </div>
+
+                        <div class="form-row">
+                            <select name="deliveryProvince" required>
+                                <option value="">Chọn Tỉnh/Thành phố</option>
+                                @foreach (var province in SV22T1020436.Shop.ProvinceHelper.GetProvinces())
+                                {
+                                    @if (province == customer?.Province)
+                                    {
+                                        <option value="@province" selected>@province</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@province">@province</option>
+                                    }
+                                }   
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <textarea name="orderNote" 
+                                      rows="2" 
+                                      placeholder="Ghi chú (tùy chọn)"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="section-box">
+                        <h3>Phương thức thanh toán</h3>
+                        
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="COD" checked />
+                                <span class="payment-label">Thanh toán khi nhận hàng</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="BANK" />
+                                <span class="payment-label">Chuyển khoản ngân hàng</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tóm tắt đơn hàng -->
+                <div class="checkout-sidebar">
+                    <div class="summary-box">
+                        <h3>Đơn hàng</h3>
+                        
+                        <div class="order-items-simple">
+                            @foreach (var item in Model)
+                            {
+                                <div class="order-item-simple">
+                                    <div class="item-left">
+                                        <img src="/images/default-product.jpg" alt="@item.ProductName" />
+                                        <div class="item-text">
+                                            <div class="item-name">@item.ProductName</div>
+                                            <div class="item-qty">SL: @item.Quantity</div>
+                                        </div>
+                                    </div>
+                                    <div class="item-price">@((item.Quantity * item.SalePrice).ToString("N0"))₫</div>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="summary-line"></div>
+
+                        <div class="summary-row">
+                            <span>Tạm tính</span>
+                            <span>@Model.Sum(m => m.Quantity * m.SalePrice).ToString("N0")₫</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Phí vận chuyển</span>
+                            <span class="free-ship">Miễn phí</span>
+                        </div>
+
+                        <div class="summary-line-bold"></div>
+
+                        <div class="summary-total">
+                            <span>Tổng cộng</span>
+                            <span class="total-amount">@Model.Sum(m => m.Quantity * m.SalePrice).ToString("N0")₫</span>
+                        </div>
+
+                        <button type="submit" class="btn-checkout">Đặt hàng</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
