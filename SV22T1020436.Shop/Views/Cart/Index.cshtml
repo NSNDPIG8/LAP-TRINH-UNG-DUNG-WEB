@@ -5,6 +5,20 @@
 
 <link rel="stylesheet" href="~/css/cart.css" />
 
+<!-- Modal xác nhận -->
+<div id="confirmModal" class="confirm-modal" style="display: none;">
+    <div class="confirm-overlay" onclick="closeConfirmModal()"></div>
+    <div class="confirm-box">
+        <div class="confirm-icon">⚠️</div>
+        <h3 class="confirm-title" id="confirmTitle">Xác nhận</h3>
+        <p class="confirm-message" id="confirmMessage">Bạn có chắc chắn muốn thực hiện hành động này?</p>
+        <div class="confirm-buttons">
+            <button class="btn-confirm-cancel" onclick="closeConfirmModal()">Hủy</button>
+            <button class="btn-confirm-ok" id="confirmOkBtn">Xác nhận</button>
+        </div>
+    </div>
+</div>
+
 <div class="cart-page">
     <div class="container">
         <!-- Breadcrumb -->
@@ -112,7 +126,7 @@
                             <span class="total-value">@Model.Sum(m => m.Quantity * m.SalePrice).ToString("N0")₫</span>
                         </div>
 
-                        <button class="btn-checkout" onclick="window.location.href='/Order/Checkout'">
+                        <button class="btn-checkout" onclick="confirmCheckout()">
                             Tiến hành thanh toán
                         </button>
                     </div>
@@ -124,11 +138,37 @@
 
 @section Scripts {
 <script>
+let confirmCallback = null;
+
+function showConfirmModal(title, message, onConfirm) {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmMessage').textContent = message;
+    document.getElementById('confirmModal').style.display = 'flex';
+    confirmCallback = onConfirm;
+}
+
+function closeConfirmModal() {
+    document.getElementById('confirmModal').style.display = 'none';
+    confirmCallback = null;
+}
+
+document.getElementById('confirmOkBtn').onclick = function() {
+    if (confirmCallback) {
+        confirmCallback();
+    }
+    closeConfirmModal();
+};
+
 function updateQuantity(productId, change) {
+    const currentQty = parseInt(document.querySelector(`[data-product-id="${productId}"] .qty-input`).value);
+    const newQty = Math.max(1, Math.min(99, currentQty + change));
+    
+    if (newQty === currentQty) return;
+    
     fetch('/Cart/UpdateQuantity', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId: productId, quantity: change })
+        body: JSON.stringify({ productId: productId, quantity: newQty })
     })
     .then(res => res.json())
     .then(data => {
@@ -138,26 +178,148 @@ function updateQuantity(productId, change) {
     });
 }
 
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.cart-item-row').forEach(row => {
+        const qtyInput = row.querySelector('.qty-input');
+        const decreaseBtn = row.querySelector('.qty-decrease');
+        const increaseBtn = row.querySelector('.qty-increase');
+        
+        function updateButtonStates() {
+            const qty = parseInt(qtyInput.value);
+            decreaseBtn.disabled = qty <= 1;
+            increaseBtn.disabled = qty >= 99;
+        }
+        
+        updateButtonStates();
+    });
+});
+
 function removeItem(productId) {
-    if (confirm('Xóa sản phẩm này khỏi giỏ hàng?')) {
-        fetch('/Cart/RemoveItem', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ productId: productId })
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            }
-        });
-    }
+    showConfirmModal(
+        'Xóa sản phẩm',
+        'Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?',
+        function() {
+            fetch('/Cart/RemoveItem', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId: productId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                }
+            });
+        }
+    );
 }
 
 function confirmClearCart() {
-    if (confirm('Xóa tất cả sản phẩm trong giỏ hàng?')) {
-        window.location.href = '/Cart/ClearCart';
-    }
+    showConfirmModal(
+        'Xóa toàn bộ giỏ hàng',
+        'Bạn có chắc chắn muốn xóa tất cả sản phẩm trong giỏ hàng?',
+        function() {
+            window.location.href = '/Cart/ClearCart';
+        }
+    );
+}
+
+function confirmCheckout() {
+    showConfirmModal(
+        'Xác nhận thanh toán',
+        'Bạn có chắc chắn muốn tiến hành thanh toán đơn hàng này?',
+        function() {
+            window.location.href = '/Order/Checkout';
+        }
+    );
 }
 </script>
+
+<style>
+.confirm-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.confirm-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.confirm-box {
+    position: relative;
+    background: white;
+    border-radius: 8px;
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.confirm-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.confirm-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.confirm-message {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-confirm-cancel,
+.btn-confirm-ok {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-confirm-cancel {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.btn-confirm-cancel:hover {
+    background: #e0e0e0;
+}
+
+.btn-confirm-ok {
+    background: #007bff;
+    color: white;
+}
+
+.btn-confirm-ok:hover {
+    background: #0056b3;
+}
+</style>
 }

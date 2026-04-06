@@ -15,13 +15,13 @@
             </div>
 
             <div class="form-group">
-                <label>📧 Email</label>
+                <label>Email</label>
                 <input type="email" name="Email" required class="form-control" placeholder="your@email.com" />
                 <span class="text-danger">@Html.ValidationMessage("Email")</span>
             </div>
 
             <div class="form-group">
-                <label>📱 Số điện thoại</label>
+                <label>Số điện thoại</label>
                 <input type="text" name="Phone" class="form-control" placeholder="0901234567" />
             </div>
 
@@ -31,7 +31,7 @@
             </div>
 
             <div class="form-group">
-                <label>🌍 Tỉnh/Thành phố</label>
+                <label>Tỉnh/Thành phố</label>
                 <select class="form-control" name="Province">
                     <option value="">-- Chọn Tỉnh/Thành --</option>
                     @foreach (var province in ProvinceHelper.GetProvinces())
@@ -42,13 +42,13 @@
             </div>
 
             <div class="form-group">
-                <label>🔒 Mật khẩu</label>
+                <label>Mật khẩu</label>
                 <input type="password" name="Password" required class="form-control" placeholder="••••••••" />
                 <span class="text-danger">@Html.ValidationMessage("Password")</span>
             </div>
 
             <div class="form-group">
-                <label>🔒 Xác nhận mật khẩu</label>
+                <label>Xác nhận mật khẩu</label>
                 <input type="password" name="confirmPassword" required class="form-control" placeholder="••••••••" />
                 <span class="text-danger">@Html.ValidationMessage("confirmPassword")</span>
             </div>

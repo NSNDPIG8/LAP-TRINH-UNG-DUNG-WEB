@@ -1,136 +1,117 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SV22T1020436.BusinessLayers;
+using SV22T1020436.Admin.Models;
+using SV22T1020436.Models.Security;
 
 namespace SV22T1020436.Admin.Controllers
 {
+    // Các chức năng liên quan đến tài khoản
+    //[Authorize]
     public class AccountController : Controller
     {
-        private readonly IUserAccountService _userAccountService;
-
-        public AccountController(IUserAccountService userAccountService)
-        {
-            _userAccountService = userAccountService;
-        }
-
-        [HttpGet]
-        public IActionResult Login()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Login(string email, string password)
-        {
-            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
-            {
-                ViewBag.Error = "Vui lòng nhập đầy đủ email và mật khẩu.";
-                ViewBag.Email = email; // Giữ lại email đã nhập
-                return View();
-            }
-
-            var userAccount = await _userAccountService.Authenticate(email, password);
-
-            if (userAccount != null)
-            {
-                // Lưu thông tin vào Session
-                HttpContext.Session.SetString("UserId", userAccount.UserId);
-                HttpContext.Session.SetString("UserName", userAccount.UserName);
-                HttpContext.Session.SetString("DisplayName", userAccount.DisplayName);
-                HttpContext.Session.SetString("Email", userAccount.Email);
-                HttpContext.Session.SetString("Photo", userAccount.Photo ?? "nophoto.png");
-                HttpContext.Session.SetString("RoleNames", userAccount.RoleNames);
-
-                return RedirectToAction("Index", "Home");
-            }
-
-            ViewBag.Error = "Mật khẩu không chính xác. Vui lòng thử lại.";
-            ViewBag.Email = email; // Giữ lại email đã nhập
-            return View();
-        }
-
         [HttpGet]
         public IActionResult ChangePassword()
         {
-            if (string.IsNullOrEmpty(HttpContext.Session.GetString("UserId")))
-                return RedirectToAction("Login");
-
-            return View();
+            return View(new AccountChangePasswordViewModel());
         }
 
         [HttpPost]
-        public async Task<IActionResult> ChangePassword(string oldPassword, string newPassword, string confirmPassword)
+        public async Task<IActionResult> ChangePassword(AccountChangePasswordViewModel model)
         {
-            var userId = HttpContext.Session.GetString("UserId");
-            if (string.IsNullOrEmpty(userId))
-                return RedirectToAction("Login");
+            if (string.IsNullOrWhiteSpace(model.OldPassword))
+                ModelState.AddModelError(nameof(model.OldPassword), "Vui lòng nhập mật khẩu cũ");
+            if (string.IsNullOrWhiteSpace(model.NewPassword))
+                ModelState.AddModelError(nameof(model.NewPassword), "Vui lòng nhập mật khẩu mới");
+            if (model.NewPassword != model.ConfirmPassword)
+                ModelState.AddModelError(nameof(model.ConfirmPassword), "Xác nhận mật khẩu không khớp");
 
-            if (string.IsNullOrEmpty(oldPassword) || string.IsNullOrEmpty(newPassword))
+            var userData = User.GetUserData();
+            if (userData == null || string.IsNullOrWhiteSpace(userData.UserId) || !int.TryParse(userData.UserId, out int employeeId))
+                return RedirectToAction(nameof(Login));
+
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var oldHash = CryptHelper.HashMD5(model.OldPassword);
+            var newHash = CryptHelper.HashMD5(model.NewPassword);
+            bool ok = await HRDataService.ChangeEmployeePasswordAsync(employeeId, oldHash, newHash);
+            if (!ok)
             {
-                ViewBag.Error = "Vui lòng nhập đầy đủ các trường mật khẩu.";
-                return View();
+                ModelState.AddModelError("Error", "Mật khẩu cũ không đúng hoặc tài khoản không tồn tại");
+                return View(model);
             }
 
-            if (newPassword != confirmPassword)
-            {
-                ViewBag.Error = "Mật khẩu xác nhận không khớp với mật khẩu mới.";
-                return View();
-            }
-
-            bool success = await _userAccountService.ChangePassword(userId, oldPassword, newPassword);
-
-            if (success)
-            {
-                HttpContext.Session.Clear(); // Đổi mật khẩu xong bắt đăng nhập lại
-                return RedirectToAction("Login");
-            }
-
-            ViewBag.Error = "Mật khẩu cũ không chính xác hoặc có lỗi xảy ra.";
+            // Đổi mật khẩu thành công -> đăng xuất để đăng nhập lại
+            HttpContext.Session.Clear();
+            await HttpContext.SignOutAsync();
+            TempData["Message"] = "Đổi mật khẩu thành công. Vui lòng đăng nhập lại.";
+            return RedirectToAction(nameof(Login));
+        }
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult Login() 
+        {
             return View();
         }
+        /// <summary>
+        /// Xử lý đăng nhập
+        /// </summary>
+        /// <param name="username"></param>
+        /// <param name="password"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> Login(string username, string password) 
+        {
+            ViewBag.Username = username;
 
-        public IActionResult Logout()
+            if(string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+            {
+                ModelState.AddModelError("Error", "Nhập đủ tên và mật khẩu");
+                return View();
+            }
+            password = CryptHelper.HashMD5(password);
+
+            var userAccount = await SecurityDataService.EmployeeAuthorizeAsync(username, password);
+            if(userAccount == null)
+            {
+                ModelState.AddModelError("Error", "Đăng nhập thất bại");
+                return View();
+            }
+
+            //Dữ liệu sẽ dùng để "ghi" vào giấy chứng nhận (principal)
+            var userData = new WebUserData()
+            {
+                UserId = userAccount.UserId,
+                UserName = userAccount.UserName,
+                DisplayName= userAccount.DisplayName,
+                Email = userAccount.Email,
+                Photo = userAccount.Photo,
+                Roles = (userAccount.RoleNames ?? "")
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                    .ToList()
+            };
+
+            //Thiết lập phiên đăng nhập (cấp giấy chứng nhận)
+            await HttpContext.SignInAsync
+                (
+                    CookieAuthenticationDefaults.AuthenticationScheme,
+                    userData.CreatePrincipal()
+                );
+            return RedirectToAction("Index", "Home");
+        }
+        public async Task<IActionResult> Logout()
         {
             HttpContext.Session.Clear();
+            await HttpContext.SignOutAsync();
             return RedirectToAction("Login");
         }
-
-        [HttpGet]
-        public IActionResult Register()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Register(string userName, string displayName, string email, string password, string confirmPassword)
-        {
-            if (string.IsNullOrWhiteSpace(userName) || string.IsNullOrWhiteSpace(displayName) ||
-                string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
-            {
-                ViewBag.Error = "Vui lòng nhập đầy đủ thông tin đăng ký.";
-                return View();
-            }
-
-            if (password != confirmPassword)
-            {
-                ViewBag.Error = "Mật khẩu xác nhận không khớp.";
-                return View();
-            }
-
-            if (password.Length < 6)
-            {
-                ViewBag.Error = "Mật khẩu phải có ít nhất 6 ký tự.";
-                return View();
-            }
-
-            bool success = await _userAccountService.CreateUser(userName, displayName, email, password);
-            if (success)
-            {
-                ViewBag.Message = "Đăng ký thành công! Vui lòng đăng nhập.";
-                return View("Login"); // Chuyển sang view Login sau khi đăng ký thành công
-            }
-
-            ViewBag.Error = "Đăng ký thất bại. Email hoặc tên đăng nhập đã tồn tại.";
-            return View();
+        public IActionResult AccessDenied() 
+        { 
+            return View(); 
         }
     }
 }

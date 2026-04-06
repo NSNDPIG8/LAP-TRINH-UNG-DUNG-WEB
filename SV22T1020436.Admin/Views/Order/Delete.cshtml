@@ -1,29 +1,43 @@
-﻿@model SV22T1020436.Models.Sales.Order
+﻿@model SV22T1020436.Models.Sales.OrderViewInfo
 @{
     ViewBag.Title = "Xóa đơn hàng";
 }
 
-<div class="container-fluid">
-    <div class="card card-danger card-outline">
-        <div class="card-header">
-            <h3 class="card-title">Xóa đơn hàng</h3>
-        </div>
+@section PageToolBar {
+    <a href="/Order" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i>
+        Quay lại
+    </a>
+}
 
-        <div class="card-body">
-            <div class="alert alert-warning">
-                Bạn có chắc chắn muốn xóa đơn hàng <strong>#@Model.OrderID</strong> không?
-            </div>
+<div class="card card-danger card-outline">
+    <div class="card-header bg-danger text-white">
+        <h5 class="card-title mb-0">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            Xác nhận xóa
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-warning mb-3">
+            <strong>Cảnh báo:</strong> Bạn có chắc chắn muốn xóa đơn hàng này không?
         </div>
-
-        <div class="card-footer">
-            <form asp-action="Delete" asp-route-id="@Model.OrderID" method="post" style="display:inline;">
-                @Html.AntiForgeryToken()
-                <button type="submit" class="btn btn-danger">Xóa</button>
-            </form>
-
-            <a href="~/Order" class="btn btn-secondary">
-                Đóng
-            </a>
+        
+        <div class="mb-3">
+            <p class="mb-2"><strong>Mã đơn:</strong> #@Model.OrderID</p>
+            <p class="mb-2"><strong>Ngày đặt:</strong> @Model.OrderTime.ToString("dd/MM/yyyy HH:mm")</p>
+            <p class="mb-0"><strong>Tổng tiền:</strong> <span class="text-danger fw-bold">@((Model.TotalPrice ?? 0).ToString("N0")) VNĐ</span></p>
         </div>
+        
+        <form asp-action="Delete" asp-route-id="@Model.OrderID" method="post" class="d-inline-block me-2">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i>
+                Xóa đơn hàng
+            </button>
+        </form>
+        <a href="/Order" class="btn btn-secondary">
+            <i class="bi bi-x-circle me-1"></i>
+            Hủy
+        </a>
     </div>
 </div>

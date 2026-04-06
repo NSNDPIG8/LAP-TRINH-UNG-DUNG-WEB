@@ -1,4 +1,4 @@
-﻿@model PagedResult<Product>
+@model PagedResult<Product>
 @{
     Layout = null;
 }
@@ -80,7 +80,7 @@
                 {
                     <li class="page-item">
                         <a class="page-link" href="javascript:;"
-                           onclick="paginationSearch(arguments[0], document.getElementById('formSearch'), @p.Page)">
+                           onclick="paginationSearch(event, document.getElementById('formSearch'), @p.Page)">
                             @p.Page
                         </a>
                     </li>

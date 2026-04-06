@@ -1,111 +1,106 @@
-﻿@model ProductPhoto
+ @model ProductPhoto
 @{
-    ViewBag.Title = Model.PhotoID == 0 ? "Bổ sung ảnh" : "Cập nhật ảnh";
 }
-
 @section PageToolBar {
-    <div class="btn-group shadow-sm">
-        <button type="submit" form="formEdit" class="btn btn-primary px-3">
-            <i class="bi bi-save me-1"></i>
-            Lưu ảnh
-        </button>
-
-        <a href="~/Product/Edit/@Model.ProductID#photos" class="btn btn-outline-secondary ms-1">
-            <i class="bi bi-arrow-left"></i>
-            Quay lại
-        </a>
-    </div>
+    <a asp-controller="Product"
+       asp-action="Edit"
+       asp-route-id="@Model.ProductID"
+       asp-fragment="photos"
+       class="btn btn-secondary ms-1">
+        <i class="bi bi-arrow-left"></i>
+        Quay lại
+    </a>
 }
-
-<div class="row justify-content-center mt-3">
-    <div class="col-12 col-md-10 col-lg-8">
-        @if (!ViewData.ModelState.IsValid)
-        {
-            <div class="alert alert-danger shadow-sm mb-3">
-                <i class="bi bi-exclamation-octagon-fill me-2"></i>
-                Vui lòng kiểm tra lại thông tin nhập vào.
-                @Html.ValidationSummary(true, "", new { @class = "small mt-2" })
-            </div>
-        }
-
-        <div class="card card-outline card-info shadow">
+<div class="row justify-content-center">
+    <div class="col-12">
+        @Html.ValidationMessage("Error", new { @class = "text-danger" })
+        <div class="card card-outline card-info">
             <div class="card-header">
-                <h5 class="mb-0 fw-bold">
-                    <i class="bi bi-image me-2 text-info"></i>
-                    Thông tin ảnh mặt hàng
-                </h5>
+                <h5 class="mb-0">Thông tin ảnh mặt hàng</h5>
             </div>
 
             <div class="card-body">
-                <form id="formEdit" method="post" action="~/Product/SavePhoto">
-                    @Html.AntiForgeryToken()
+                <form id="formEdit"
+                      asp-controller="Product"
+                      asp-action="SavePhoto"
+                      method="post"
+                      enctype="multipart/form-data">
+                    <div asp-validation-summary="All" class="text-danger mb-2"></div>
                     <input type="hidden" asp-for="PhotoID" />
                     <input type="hidden" asp-for="ProductID" />
+                    <input type="hidden" asp-for="Photo" />
 
                     <div class="row mb-3 align-items-center">
-                        <label class="col-sm-3 fw-bold text-muted text-md-end">Tên file ảnh</label>
+                        <label class="col-sm-3 fw-semibold">Tên file ảnh</label>
                         <div class="col-sm-9">
-                            <input type="text" asp-for="Photo"
+                            <input type="file"
+                                   name="uploadPhoto"
                                    class="form-control"
-                                   placeholder="Ví dụ: camera-sony-01.jpg" autofocus />
-                            <span asp-validation-for="Photo" class="text-danger small"></span>
+                                   accept="image/*"
+                                   data-img-preview="imgPreview"
+                                   onchange="previewImage(this)" />
+                            <small class="text-muted">Chọn ảnh từ máy tính của bạn</small>
+                            @Html.ValidationMessage("uploadPhoto", new { @class = "text-danger d-block" })
                         </div>
                     </div>
 
                     <div class="row mb-3">
-                        <label class="col-sm-3 fw-bold text-muted text-md-end">Xem trước</label>
+                        <label class="col-sm-3 fw-semibold">Xem trước</label>
                         <div class="col-sm-9">
-                            <div class="p-2 border rounded bg-light d-inline-block shadow-sm text-center">
-                                <img id="imgPreview"
-                                     src="~/images/products/@(string.IsNullOrWhiteSpace(Model.Photo) ? "nophoto.png" : Model.Photo)"
-                                     class="img-fluid rounded"
-                                     style="max-height:220px; object-fit: contain;"
-                                     alt="Ảnh mặt hàng"
-                                     onerror="this.src='/images/products/nophoto.png'" />
-                            </div>
-                            <div class="small text-muted mt-1 italic">Tên file phải khớp với tệp tin trong thư mục /images/products/</div>
+                            <img id="imgPreview"
+                                 src="~/images/products/@(string.IsNullOrWhiteSpace(Model.Photo) ? "nophoto.png" : Model.Photo)"
+                                 class="img-thumbnail"
+                                 style="max-height:200px;" />
                         </div>
                     </div>
 
-                    <div class="row mb-3 align-items-center">
-                        <label class="col-sm-3 fw-bold text-muted text-md-end">Mô tả ảnh</label>
+                    <div class="row mb-3">
+                        <label class="col-sm-3 fw-semibold">Mô tả</label>
                         <div class="col-sm-9">
                             <input type="text" asp-for="Description"
-                                   class="form-control"
-                                   placeholder="Ví dụ: Mặt trước sản phẩm" />
+                                   class="form-control" />
                         </div>
                     </div>
 
-                    <div class="row mb-3 align-items-center">
-                        <label class="col-sm-3 fw-bold text-muted text-md-end">Thứ tự hiển thị</label>
-                        <div class="col-sm-3 col-md-2">
+                    <div class="row mb-3">
+                        <label class="col-sm-3 fw-semibold">Thứ tự hiển thị</label>
+                        <div class="col-sm-3">
                             <input type="number" asp-for="DisplayOrder"
-                                   class="form-control text-center"
+                                   class="form-control"
                                    min="1" />
-                        </div>
-                        <div class="col-sm-6">
-                            <span asp-validation-for="DisplayOrder" class="text-danger small"></span>
+                            <span asp-validation-for="DisplayOrder" class="text-danger"></span>
                         </div>
                     </div>
 
                     <div class="row mb-4">
-                        <label class="col-sm-3 fw-bold text-muted text-md-end">Trạng thái</label>
-                        <div class="col-sm-9 pt-1">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input border-secondary" asp-for="IsHidden"
+                        <label class="col-sm-3 fw-semibold">Trạng thái</label>
+                        <div class="col-sm-9">
+                            <div class="form-check">
+                                <input class="form-check-input" asp-for="IsHidden"
                                        type="checkbox"
                                        id="IsHidden" />
-                                <label class="form-check-label fw-semibold text-danger" for="IsHidden">
-                                    Ẩn ảnh này khỏi trang bán hàng
+                                <label class="form-check-label" for="IsHidden">
+                                    Ẩn ảnh
                                 </label>
                             </div>
                         </div>
                     </div>
-                </form>
-            </div>
 
-            <div class="card-footer bg-light text-center py-2">
-                <small class="text-muted italic">Sản phẩm mã số: #@Model.ProductID</small>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i>
+                            Lưu ảnh
+                        </button>
+                        <a asp-controller="Product"
+                           asp-action="Edit"
+                           asp-route-id="@Model.ProductID"
+                           asp-fragment="photos"
+                           class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i>
+                            Quay lại
+                        </a>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

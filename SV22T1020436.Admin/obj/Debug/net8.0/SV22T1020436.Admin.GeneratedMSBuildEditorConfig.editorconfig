@@ -30,14 +30,6 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/THANH3T/Documents/SV22T1020436/SV22T1020436/SV22T1020436/SV22T1020436.Admin/Views/Account/Logout.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dvdXQuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/THANH3T/Documents/SV22T1020436/SV22T1020436/SV22T1020436/SV22T1020436.Admin/Views/Account/Register.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/THANH3T/Documents/SV22T1020436/SV22T1020436/SV22T1020436/SV22T1020436.Admin/Views/Category/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2F0ZWdvcnlcRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -312,26 +304,6 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/THANH3T/Documents/SV22T1020436/SV22T1020436/SV22T1020436/SV22T1020436.Admin/Views/Supplier/Search.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VwcGxpZXJcU2VhcmNoLmNzaHRtbA==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/THANH3T/Documents/SV22T1020436/SV22T1020436/SV22T1020436/SV22T1020436.Admin/Views/User/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxDcmVhdGUuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/THANH3T/Documents/SV22T1020436/SV22T1020436/SV22T1020436/SV22T1020436.Admin/Views/User/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxEZWxldGUuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/THANH3T/Documents/SV22T1020436/SV22T1020436/SV22T1020436/SV22T1020436.Admin/Views/User/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxFZGl0LmNzaHRtbA==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/THANH3T/Documents/SV22T1020436/SV22T1020436/SV22T1020436/SV22T1020436.Admin/Views/User/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxJbmRleC5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/THANH3T/Documents/SV22T1020436/SV22T1020436/SV22T1020436/SV22T1020436.Admin/Views/User/ResetPassword.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxSZXNldFBhc3N3b3JkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/THANH3T/Documents/SV22T1020436/SV22T1020436/SV22T1020436/SV22T1020436.Admin/Views/_ViewImports.cshtml]

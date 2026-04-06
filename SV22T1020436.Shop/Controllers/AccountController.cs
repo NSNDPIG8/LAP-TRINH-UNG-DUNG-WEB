@@ -15,6 +15,12 @@ namespace SV22T1020436.Shop.Controllers
         {
             if (IsCustomerLoggedIn())
                 return RedirectToAction("Index", "Home");
+            
+            if (TempData["Success"] != null)
+            {
+                ViewBag.Success = TempData["Success"];
+            }
+            
             return View();
         }
 
@@ -62,6 +68,11 @@ namespace SV22T1020436.Shop.Controllers
                 }
 
                 SetCustomerSession(customer.CustomerID, customer.CustomerName, customer.Email, customer.Photo);
+                
+                // Debug: Kiểm tra session đã được set chưa
+                System.Diagnostics.Debug.WriteLine($"Session set - CustomerID: {HttpContext.Session.GetString("CustomerID")}");
+                System.Diagnostics.Debug.WriteLine($"Session set - CustomerName: {HttpContext.Session.GetString("CustomerName")}");
+                
                 return RedirectToAction("Index", "Home");
             }
             catch (Exception ex)
@@ -110,8 +121,8 @@ namespace SV22T1020436.Shop.Controllers
             try
             {
                 int customerId = await PartnerDataService.AddCustomerAsync(model);
-                SetCustomerSession(customerId, model.CustomerName, model.Email, null);
-                return RedirectToAction("Index", "Home");
+                TempData["Success"] = "Đăng ký tài khoản thành công! Vui lòng đăng nhập để tiếp tục.";
+                return RedirectToAction("Login");
             }
             catch (Exception ex)
             {

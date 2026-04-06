@@ -5,7 +5,7 @@ using System.Data;
 
 namespace SV22T1020436.BusinessLayers
 {
-    public static class SecurityDataSerer
+    public static class SecurityDataService
     {
         private static IDbConnection OpenConnection()
         {

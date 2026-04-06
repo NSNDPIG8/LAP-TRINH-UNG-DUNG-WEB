@@ -5,6 +5,7 @@ wwwroot\css\modal.css
 wwwroot\css\product-detail.css
 wwwroot\css\site.css
 wwwroot\favicon.ico
+wwwroot\images\customers\0832494d-6f1a-4d08-89ed-e9dc6659ba07.jpg
 wwwroot\images\customers\80adda6b-435f-4a88-bc48-1fa1a0c9c277.jpg
 wwwroot\images\customers\80db3c0e-f645-423e-8898-f205f6109d03.jpg
 wwwroot\images\default-avatar.svg

@@ -1,4 +1,4 @@
-﻿@model ProductSearchInput
+@model ProductSearchInput
 @{
     ViewBag.Title = "Quản lý Mặt hàng";
 }
@@ -15,8 +15,7 @@
               method="get"
               action="~/Product/Search"
               data-target="searchResult"
-              data-page="@(Model.Page)"
-              onsubmit="paginationSearch(arguments[0], this, 1)">
+              onsubmit="paginationSearch(event, this, 1)">
             <div class="row g-2">
                 <div class="col-md-3">
                     <label class="form-label">Loại hàng</label>
@@ -68,8 +67,7 @@
 @section Scripts {
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            var form = document.getElementById("formSearch");
-            paginationSearch(null, form, parseInt(form.dataset.page) || 1);
+            paginationSearch(null, document.getElementById("formSearch"), @Model.Page);
         });
     </script>
 }

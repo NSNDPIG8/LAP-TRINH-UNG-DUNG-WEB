@@ -14,14 +14,16 @@
 
         <!-- RIGHT NAVBAR LINKS -->
         <ul class="navbar-nav ms-auto">
-            @if (Context.Session.GetString("UserId") != null)
+            @if (User.Identity?.IsAuthenticated == true)
             {
+                var userData = User.GetUserData();
+                var photo = userData?.Photo ?? "nophoto.png";
+                var displayName = userData?.DisplayName ?? "Người dùng";
+                var email = userData?.Email ?? "";
+                var roleNames = userData?.Roles != null ? string.Join(", ", userData.Roles) : "";
+                
                 <li class="nav-item dropdown user-menu">
                     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                        @{
-                            var photo = Context.Session.GetString("Photo") ?? "nophoto.png";
-                            var displayName = Context.Session.GetString("DisplayName") ?? "Người dùng";
-                        }
                         <img src="~/images/users/@photo" class="user-image rounded-circle shadow-sm" alt="User Image"
                              onerror="this.src='/lib/adminlte/assets/img/user2-160x160.jpg'" />
                         <span class="d-none d-md-inline ms-1">@displayName</span>
@@ -34,8 +36,8 @@
                                  onerror="this.src='/lib/adminlte/assets/img/user2-160x160.jpg'" />
                             <p>
                                 @displayName
-                                <small class="d-block text-white-50">@Context.Session.GetString("Email")</small>
-                                <small class="fw-bold">Quyền: @Context.Session.GetString("RoleNames")</small>
+                                <small class="d-block text-white-50">@email</small>
+                                <small class="fw-bold">Quyền: @roleNames</small>
                             </p>
                         </li>
 

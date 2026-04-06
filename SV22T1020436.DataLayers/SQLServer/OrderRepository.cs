@@ -34,7 +34,7 @@ namespace SV22T1020436.DataLayers.SQLServer
 SELECT COUNT(*) 
 FROM Orders o
 LEFT JOIN Customers c ON o.CustomerID = c.CustomerID
-WHERE (@SearchValue = '' OR o.OrderID LIKE '%' + @SearchValue + '%')
+WHERE (@SearchValue = '' OR o.OrderID LIKE '%' + @SearchValue + '%' OR c.CustomerName LIKE N'%' + @SearchValue + '%')
 AND (@Status = 0 OR o.Status = @Status)
 AND (@DateFrom IS NULL OR o.OrderTime >= @DateFrom)
 AND (@DateTo IS NULL OR o.OrderTime <= @DateTo)
@@ -52,7 +52,7 @@ FROM Orders o
 LEFT JOIN Customers c ON o.CustomerID = c.CustomerID
 LEFT JOIN Employees e ON o.EmployeeID = e.EmployeeID
 LEFT JOIN Shippers s ON o.ShipperID = s.ShipperID
-WHERE (@SearchValue = '' OR o.OrderID LIKE '%' + @SearchValue + '%')
+WHERE (@SearchValue = '' OR o.OrderID LIKE '%' + @SearchValue + '%' OR c.CustomerName LIKE N'%' + @SearchValue + '%')
 AND (@Status = 0 OR o.Status = @Status)
 AND (@DateFrom IS NULL OR o.OrderTime >= @DateFrom)
 AND (@DateTo IS NULL OR o.OrderTime <= @DateTo)
