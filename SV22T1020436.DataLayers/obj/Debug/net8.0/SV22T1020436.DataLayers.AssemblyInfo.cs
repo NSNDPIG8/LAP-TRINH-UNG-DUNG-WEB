@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SV22T1020436.DataLayers")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e7b8ce13bfb5e8b552f479ebb41d4690139e8568")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e09029a4a6b89fea43bd06b121e244d3c23787d3")]
 [assembly: System.Reflection.AssemblyProductAttribute("SV22T1020436.DataLayers")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SV22T1020436.DataLayers")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
